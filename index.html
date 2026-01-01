@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>New Habits App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>New Habits</h1>
+      <span class="stage" id="stageLabel">Welcome</span>
+    </header>
+
+    <!-- INTRO -->
+    <section id="screenIntro" class="card">
+      <h2>Welcome</h2>
+      <p class="muted">Awareness before change. Nervous-system-first. No shame.</p>
+
+      <div class="stack">
+        <button id="btnStartAwareness" class="btn primary">Start Awareness (Day 1)</button>
+        <button id="btnContinue" class="btn hidden">Continue</button>
+
+
+        <button id="btnOpenAboutHome" class="btn">About</button>
+        <button id="btnOpenResourcesHome" class="btn">Resources</button>
+       
+        <!-- Restart Program (does NOT wipe History) -->
+        <button id="btnRestartProgram" class="btn">Restart Program</button>
+      </div>
+
+      <p class="tiny muted">Your data is saved locally on this device.</p>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="screenAbout" class="card hidden">
+      <h2>About</h2>
+      <p class="muted">Placeholder copy for now. We will refine later.</p>
+
+      <div class="list">
+        <div class="tiny">
+          <strong>What this app is:</strong><br />
+          A calm, nervous-system-first way to build change without punishment.
+          <br /><br />
+
+          <strong>What this app avoids:</strong><br />
+          Streak pressure. Shame language. All-or-nothing thinking.
+          <br /><br />
+
+          <strong>How it works (high-level):</strong>
+          <ul style="margin: 10px 0 0 18px; padding: 0;">
+            <li><strong>Awareness first</strong> - observe time + amount without forcing change.</li>
+            <li><strong>Baseline</strong> - a simple average to get a starting point.</li>
+            <li><strong>Targets</strong> - a daily compass, not a judge.</li>
+            <li><strong>Slips are data</strong> - they do not erase progress.</li>
+            <li><strong>Replace regulation</strong> - if you remove a coping tool, add a healthier one.</li>
+          </ul>
+
+          <div style="margin-top: 12px;">
+            <strong>Reminder:</strong> This app is educational and reflective - not medical advice.
+          </div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <button id="btnAboutBack" class="btn ghost">Back</button>
+      </div>
+    </section>
+
+    <!-- AWARENESS DAY 1 -->
+    <section id="screenAw1" class="card hidden">
+      <h2>Awareness - Day 1 of 2</h2>
+      <p class="tiny muted">Log time + amount. No pressure to reduce.</p>
+
+      <div class="row">
+        <label class="tiny muted" for="day1Date">Date</label>
+        <input id="day1Date" class="input" type="date" />
+      </div>
+
+      <div class="add">
+        <input id="aw1SubName" class="input" placeholder="Add a substance (e.g., caffeine, nicotine, kratom)" />
+        <button id="aw1AddSub" class="btn small">Add</button>
+      </div>
+
+      <div id="aw1Subs"></div>
+      <button id="aw1Complete" class="btn primary">Complete Day 1</button>
+    </section>
+
+    <!-- AWARENESS DAY 2 -->
+    <section id="screenAw2" class="card hidden">
+      <h2>Awareness - Day 2 of 2</h2>
+      <p class="tiny muted">Same as Day 1. Just observe.</p>
+
+      <div class="row">
+        <label class="tiny muted" for="day2Date">Date</label>
+        <input id="day2Date" class="input" type="date" />
+      </div>
+
+      <div class="add">
+        <input id="aw2SubName" class="input" placeholder="Add a substance" />
+        <button id="aw2AddSub" class="btn small">Add</button>
+      </div>
+
+      <div id="aw2Subs"></div>
+      <button id="aw2Complete" class="btn primary">Complete Day 2 - Baseline</button>
+    </section>
+
+    <!-- BASELINE -->
+    <section id="screenBaseline" class="card hidden">
+      <h2>Your Baseline</h2>
+      <p class="tiny muted">Baseline is the average of Day 1 + Day 2 totals.</p>
+
+      <div id="baselineList" class="list"></div>
+      <button id="btnStartProgram" class="btn primary">Start 30-Day Program</button>
+      <button id="btnBackHome1" class="btn ghost">Home</button>
+    </section>
+
+    <!-- PROGRAM -->
+    <section id="screenProgram" class="card hidden">
+      <div class="programTop">
+        <div>
+          <h2>Program - Day <span id="programDayNumber">1</span></h2>
+          <div class="tiny muted"><span id="programPercent">0%</span> complete</div>
+        </div>
+        <button id="btnBackHome2" class="btn ghost small square">Home</button>
+      </div>
+
+      <div class="progressBar">
+        <div id="programProgressFill" class="progressFill" style="width:0%"></div>
+      </div>
+
+      <div id="programEncouragement" class="callout">
+        Progress over perfection. Even messy days count.
+      </div>
+
+      <div class="spacer"></div>
+
+      <div id="programSnapshot" class="list"></div>
+
+      <div class="spacer"></div>
+
+      <h3>Today’s targets</h3>
+      <div id="programTargets" class="list"></div>
+
+      <div class="spacer"></div>
+
+      <h3>Optional logging</h3>
+      <p class="tiny muted">Log time + amount if you want. This is never required.</p>
+      <div id="programLog"></div>
+
+      <div class="spacer"></div>
+
+      <div class="row2">
+        <button id="btnProgramPrevDay" class="btn">Previous day</button>
+        <button id="btnProgramNextDay" class="btn">Next day</button>
+      </div>
+
+      <div class="row2">
+        <button id="btnOpenJournal" class="btn">Journal</button>
+        <button id="btnOpenResourcesProgram" class="btn">Resources</button>
+      </div>
+
+    </section>
+
+    <!-- JOURNAL -->
+    <section id="screenJournal" class="card hidden">
+      <h2 id="journalTitle">Journal - Day 1</h2>
+      <p class="tiny muted">Write anything. Even one sentence counts.</p>
+
+      <textarea id="journalText" placeholder="What did you notice today?"></textarea>
+
+      <button id="btnSaveJournal" class="btn primary">Save</button>
+      <div id="journalSavedHint" class="tiny muted" style="margin-top:8px;"></div>
+
+      <button id="btnBackToProgram" class="btn ghost">Back to Program</button>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="screenResources" class="card hidden">
+      <h2>Resources</h2>
+      <p class="muted">Educational tools. Not medical advice.</p>
+
+      <div class="list">
+        <div class="tiny">
+          • Targets are a compass, not a judge.<br/>
+          • Slips do not reset progress.<br/>
+          • Calm systems make better choices.
+        </div>
+      </div>
+
+      <!-- Feeling a craving (restored) -->
+
+      <button id="btnOpenAboutResources" class="btn">About</button>
+
+      <button id="btnOpenHistory" class="btn">History</button>
+
+      <button id="btnOpenSupplements" class="btn">Supplements (optional)</button>
+
+      <button id="btnOpenConnect" class="btn">Connect</button>
+
+      <button id="btnResetAll" class="btn ghost">Reset all data</button>
+
+      <button id="btnResourcesBack" class="btn ghost">Back</button>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="screenHistory" class="card hidden">
+      <h2>History</h2>
+      <p class="tiny muted">A simple record of past progress. No restoring. Just proof.</p>
+
+      <div id="historyList" class="list"></div>
+
+      <button id="btnHistoryBack" class="btn ghost">Back</button>
+    </section>
+
+    <!-- SUPPLEMENTS -->
+    <section id="screenSupplements" class="card hidden">
+      <h2>Supplements</h2>
+      <p class="muted">Educational context only. Not medical advice.</p>
+
+      <div class="list">
+        <div class="tiny muted">
+          These are supplements people commonly read about during habit change.
+          This section explains patterns people notice in the body and nervous system.
+          It does not tell you what to take.
+        </div>
+      </div>
+
+      <div class="suppWrap">
+        <details class="suppItem">
+          <summary>
+            <div class="suppHead">
+              <div class="suppTitle">Tyrosine</div>
+              <div class="suppOne">Commonly discussed for focus and motivation during stimulant reduction.</div>
+            </div>
+            <span class="suppChevron" aria-hidden="true">›</span>
+          </summary>
+          <div class="suppBody tiny">
+            Tyrosine is an amino acid involved in the production of dopamine and norepinephrine.
+            Stimulants such as caffeine and nicotine are associated with increased dopamine signaling.
+            With frequent stimulation, the nervous system can adapt, which is why some people report lower motivation or mental fatigue when reducing intake.
+            Tyrosine is often discussed in relation to focus and motivation during habit change.
+          </div>
+        </details>
+
+        <details class="suppItem">
+          <summary>
+            <div class="suppHead">
+              <div class="suppTitle">L-Theanine</div>
+              <div class="suppOne">Commonly discussed for calm focus, especially when reducing caffeine.</div>
+            </div>
+            <span class="suppChevron" aria-hidden="true">›</span>
+          </summary>
+          <div class="suppBody tiny">
+            L-Theanine is a compound naturally found in tea.
+            It is commonly associated with calm alertness rather than stimulation.
+            People often explore it when reducing stimulants and noticing jitteriness, irritability, or mental tension during the adjustment period.
+          </div>
+        </details>
+
+        <details class="suppItem">
+          <summary>
+            <div class="suppHead">
+              <div class="suppTitle">GABA</div>
+              <div class="suppOne">Commonly discussed for relaxation and nervous system calming during wind-down.</div>
+            </div>
+            <span class="suppChevron" aria-hidden="true">›</span>
+          </summary>
+          <div class="suppBody tiny">
+            GABA is the brain’s primary inhibitory, calming neurotransmitter.
+            Substances like alcohol are known to increase GABA activity.
+            With repeated use, the nervous system may adapt by reducing its own baseline calming signals.
+            This is one reason people sometimes experience anxiety or restlessness when cutting back.
+            GABA is often discussed in conversations about nervous system calming during habit change.
+          </div>
+        </details>
+
+        <details class="suppItem">
+          <summary>
+            <div class="suppHead">
+              <div class="suppTitle">Tryptophan</div>
+              <div class="suppOne">Commonly discussed for sleep routines and mood balance support.</div>
+            </div>
+            <span class="suppChevron" aria-hidden="true">›</span>
+          </summary>
+          <div class="suppBody tiny">
+            Tryptophan is an amino acid precursor to serotonin and melatonin.
+            Substances that affect mood or sleep can influence these pathways.
+            During reduction, people sometimes notice changes in mood stability or sleep quality, which is why tryptophan frequently comes up in these discussions.
+          </div>
+        </details>
+
+        <details class="suppItem">
+          <summary>
+            <div class="suppHead">
+              <div class="suppTitle">NAC (N-Acetyl Cysteine)</div>
+              <div class="suppOne">Commonly discussed for cravings, habit loops, and impulse regulation support.</div>
+            </div>
+            <span class="suppChevron" aria-hidden="true">›</span>
+          </summary>
+          <div class="suppBody tiny">
+            NAC is a precursor to glutathione, one of the body’s primary antioxidants.
+            It has been widely studied in relation to habit loops, compulsive behaviors, and impulse regulation.
+            Because habit change often involves breaking repetitive patterns, NAC is commonly mentioned in discussions about cravings and behavioral flexibility.
+          </div>
+        </details>
+
+        <details class="suppItem">
+          <summary>
+            <div class="suppHead">
+              <div class="suppTitle">Glycine</div>
+              <div class="suppOne">Commonly discussed for sleep quality and evening downshift support.</div>
+            </div>
+            <span class="suppChevron" aria-hidden="true">›</span>
+          </summary>
+          <div class="suppBody tiny">
+            Glycine is an amino acid that also acts as an inhibitory neurotransmitter.
+            It plays a role in down regulating nervous system activity, especially in the evening.
+            People reducing stimulating or sedating substances sometimes notice sleep disruption, which is why glycine is often discussed in sleep related conversations.
+          </div>
+        </details>
+
+        <details class="suppItem">
+          <summary>
+            <div class="suppHead">
+              <div class="suppTitle">Magnesium</div>
+              <div class="suppOne">Commonly discussed for relaxation, sleep support, and stress resilience.</div>
+            </div>
+            <span class="suppChevron" aria-hidden="true">›</span>
+          </summary>
+          <div class="suppBody tiny">
+            Magnesium is involved in hundreds of processes related to nerve signaling and muscle function.
+            Chronic stress and certain substances are often associated with lower magnesium levels.
+            Because of this, magnesium is frequently discussed in relation to relaxation, sleep quality, and nervous system balance.
+          </div>
+        </details>
+
+        <details class="suppItem">
+          <summary>
+            <div class="suppHead">
+              <div class="suppTitle">Vitamin B12 / B-Complex</div>
+              <div class="suppOne">Commonly discussed for energy metabolism and nervous system support.</div>
+            </div>
+            <span class="suppChevron" aria-hidden="true">›</span>
+          </summary>
+          <div class="suppBody tiny">
+            B vitamins play a role in energy metabolism and nervous system function.
+            During stress, substance use, or dietary change, people sometimes report low energy or fatigue, which is why B vitamins often come up in these conversations.
+            Vitamin B12 exists in multiple forms.
+            Methylcobalamin is frequently discussed as a more bioavailable form, meaning it is already in an active state the body can use directly, compared to forms that require additional conversion.
+          </div>
+        </details>
+
+        <details class="suppItem">
+          <summary>
+            <div class="suppHead">
+              <div class="suppTitle">NAD and NAD⁺ Precursors</div>
+              <div class="suppOne">Commonly discussed for cellular energy and recovery resilience.</div>
+            </div>
+            <span class="suppChevron" aria-hidden="true">›</span>
+          </summary>
+          <div class="suppBody tiny">
+            NAD is involved in cellular energy production and metabolic processes.
+            Many substances increase metabolic demand, which can affect energy and recovery systems.
+            NAD and related compounds are often discussed in relation to fatigue, recovery, and overall resilience during lifestyle change.
+          </div>
+        </details>
+
+        <details class="suppItem">
+          <summary>
+            <div class="suppHead">
+              <div class="suppTitle">Milk Thistle</div>
+              <div class="suppOne">Commonly discussed in conversations about liver health and recovery routines.</div>
+            </div>
+            <span class="suppChevron" aria-hidden="true">›</span>
+          </summary>
+          <div class="suppBody tiny">
+            Milk thistle has a long history of association with liver health.
+            The liver plays a central role in processing alcohol and other substances.
+            During periods of reduced intake, milk thistle often appears in general conversations about recovery and balance.
+          </div>
+        </details>
+
+        <details class="suppItem">
+          <summary>
+            <div class="suppHead">
+              <div class="suppTitle">Rhodiola</div>
+              <div class="suppOne">Commonly discussed for stress resilience and fatigue support in demanding periods.</div>
+            </div>
+            <span class="suppChevron" aria-hidden="true">›</span>
+          </summary>
+          <div class="suppBody tiny">
+            Rhodiola is considered an adaptogenic herb, a category associated with stress response regulation.
+            It is often discussed in relation to fatigue and stress resilience during periods of change.
+            Responses vary, so it is usually framed as context dependent rather than universal.
+          </div>
+        </details>
+
+        <details class="suppItem">
+          <summary>
+            <div class="suppHead">
+              <div class="suppTitle">Ashwagandha</div>
+              <div class="suppOne">Commonly discussed for stress regulation and nervous system balance support.</div>
+            </div>
+            <span class="suppChevron" aria-hidden="true">›</span>
+          </summary>
+          <div class="suppBody tiny">
+            Ashwagandha is another adaptogenic herb commonly mentioned in discussions around stress regulation and nervous system balance.
+            Some people explore it when habit change coincides with elevated stress or tension.
+            Experiences vary widely between individuals.
+          </div>
+        </details>
+
+        <details class="suppItem">
+          <summary>
+            <div class="suppHead">
+              <div class="suppTitle">Electrolytes</div>
+              <div class="suppOne">Commonly discussed for hydration, energy stability, and physical steadiness.</div>
+            </div>
+            <span class="suppChevron" aria-hidden="true">›</span>
+          </summary>
+          <div class="suppBody tiny">
+            Electrolytes such as sodium, potassium, and magnesium play a role in hydration, nerve signaling, and muscle function.
+            Certain substances can contribute to dehydration or mineral imbalance, which may affect how the body feels during reduction.
+            Hydration and electrolytes are often overlooked but relevant during habit change.
+          </div>
+        </details>
+      </div>
+
+      <div class="list" style="margin-top: 12px;">
+        <div class="tiny muted">
+          Closing note: This section explains commonly discussed patterns, not recommendations.
+          Everyone’s body and nervous system respond differently.
+        </div>
+      </div>
+
+      <button id="btnSuppBack" class="btn ghost" style="margin-top: 12px;">Back</button>
+    </section>
+
+    <!-- CONNECT -->
+    <section id="screenConnect" class="card hidden">
+      <h2>Connect</h2>
+
+      <p class="muted">
+        I built this app because this method changed my life and I wanted to share it.<br/>
+        If you have feedback, ideas, or want to connect, you can reach me here.
+      </p>
+
+      <div class="stack">
+        <button id="btnOpenInstagram" class="btn primary">Instagram</button>
+
+        <div id="emailCard" class="list">
+          <div class="tiny muted" style="margin-bottom:6px;">Email</div>
+          <div class="tiny" id="emailValue">shineyd1111@gmail.com</div>
+          <button id="btnCopyEmail" class="btn small ghost" style="margin-top:10px;">Copy</button>
+          <div id="emailCopiedHint" class="tiny muted" style="margin-top:8px; display:none;">Copied</div>
+        </div>
+
+        <button id="btnConnectBack" class="btn ghost">Back</button>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
